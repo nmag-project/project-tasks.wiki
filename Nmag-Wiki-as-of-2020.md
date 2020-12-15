@@ -33,7 +33,7 @@
 
 * * *
 
-# About this wiki¶
+# About this wiki
 
 This Nmag Wiki is world visible. It is more dynamic than the Nmag manual and
 provides recipes for some simulations scenarios that are not (yet) captured in
@@ -49,7 +49,7 @@ account.
 
 * * *
 
-# Patch to fix a bug arising when dealing with periodic systems¶
+# Patch to fix a bug arising when dealing with periodic systems
 
 The last released version of Nmag (0.1 beta (6481)) is affected by a bug which
 emerges when simulating a periodic system (see this [example in the
@@ -86,9 +86,9 @@ This should solve the issue.
 
 * * *
 
-# Reporting a bug to the Nmag developers¶
+# Reporting a bug to the Nmag developers
 
-## Create a bug report¶
+## Create a bug report
 
 We created a script to collect information about your system and the problems
 Nmag may have encountered. If you are using the release candidate then this
@@ -121,7 +121,7 @@ developers.
 
 * * *
 
-# Compile Nmag with BLAS/LAPACK versions downloaded automatically by PETSc¶
+# Compile Nmag with BLAS/LAPACK versions downloaded automatically by PETSc
 
 This is a contribution from Gilles Nguyen from the University of Brest
 (France):
@@ -178,9 +178,9 @@ found:
 
 * * *
 
-# Granular media¶
+# Granular media
 
-## Overview¶
+## Overview
 
 The scripts on this page are intended as a starting point to allow users to
 create their own granular-like meshes for use with Nmag. Although both scripts
@@ -190,26 +190,26 @@ Python, one which creates an array of ellipsoids using Netgen and the other
 creates a Voronoi-cell type arrangement of grains. Both programs have very
 similar input syntaxes.
 
-## Ellipsoid Builder¶
+## Ellipsoid Builder
 
 This program creates an array of meshed ellipsoids using Netgen. The program
 has many variables which can be selected from the command line; the full list
 of which can be found by running `EllipsoidBuilder.py --help` or reading the
 source code.
 
-### Download¶
+### Download
 
 [Download here](https://www.dropbox.com/sh/gifwko3dh6yplqj/vV4ladlO-v)
 
 This Dropbox page has the EllipsoidBuilder.py script, combined with a sample
 output which was used to make the image below for reference.
 
-### Prerequisites¶
+### Prerequisites
 
   * Python 2.x
   * Netgen [http://www.hpfem.jku.at/netgen/](http://www.hpfem.jku.at/netgen/)
 
-### Output¶
+### Output
 
 Once successfully run, the program outputs a selection of files as follows
 (assuming the chosen filename was `Ellipsoids`):
@@ -227,13 +227,13 @@ This was created using the default values in the script with 5 rows and 10
 columns. Note that the script introduces randomness in the ellipsoid
 orientation by default.
 
-### Known Issues¶
+### Known Issues
 
 On some installations, calling `netgen` will not start Netgen. The reference
 to Netgen at the bottom of the script may have to be changed to
 `/opt/netgen/bin/netgen` or a symbolic link or similar created.
 
-## Voronoi Builder¶
+## Voronoi Builder
 
 This program creates and array of extruded Voronoi cells using Gmsh which can
 be used to simulate a granular medium in Nmag. The program has many variables
@@ -242,20 +242,20 @@ found by running `VoronoiBuilder.py --help` or reading the source code. Unlike
 the Ellipsoid Builder script, this program does not automatically mesh the
 geometry. Instead, the `.geo` file must be opened in Gmsh and meshed manually.
 
-### Download¶
+### Download
 
 [Download here](https://www.dropbox.com/sh/frxdsc1zksw9wb6/_izvTs5pBP)
 
 This Dropbox page has the VoronoiBuilder.py script, combined with a sample
 output which was used to make the images below for reference.
 
-### Prerequisites¶
+### Prerequisites
 
   * Python 2.6
   * Gmsh [http://geuz.org/gmsh/](http://geuz.org/gmsh/)
   * Qhull [http://qhull.org](http://qhull.org)
 
-### Output¶
+### Output
 
 Once successfully run, the program outputs a selection of files as follows
 (assuming the chosen filename was `Voronoi`):
@@ -275,7 +275,7 @@ position by default.
 
 * * *
 
-# What to do if compilation of HLib fails¶
+# What to do if compilation of HLib fails
 
 If the compilation of HLib fails with the error:
 
@@ -299,7 +299,7 @@ Try to install liblas-dev, libgfortran and gfortran.
 
 * * *
 
-# User query: Can I have an applied field changing both in time and in space?¶
+# User query: Can I have an applied field changing both in time and in space?
 
 You can simulate an applied field which both changes in space and time: this
 may be useful to mimic the effect of a write head on the magnetic grains of an
@@ -347,7 +347,7 @@ order to have a field changing in time and space.
 
 For a complete example see the next section.
 
-## Complete example: simple moving write-head example¶
+## Complete example: simple moving write-head example
 
 Here is a simulation of five cubes made of cobalt and a write-head which moves
 on the top of the cubes and applies a time-varying field in order to change
@@ -442,7 +442,7 @@ and here is the magnetisation after the write-head has passed over the cubes:
 
 * * *
 
-# Script to import .unv mesh from Salome platform¶
+# Script to import .unv mesh from Salome platform
 
 Here is a contribution from Luyang Han.
 
@@ -532,7 +532,7 @@ Regards.
 
 * * *
 
-# Installing Netgen from source on Ubuntu 10.4 (or Debian 6.0 Squeeze)¶
+# Installing Netgen from source on Ubuntu 10.4 (or Debian 6.0 Squeeze)
 
 In this example we do everything inside the directory `~/src` (`~` is a common
 shell convention to refer to your home directory, it is typically expanded to
@@ -544,7 +544,7 @@ something like `/home/yourusername`). You can create the directory with:
     mkdir src # create the directory, in case it does not exist, yet
     
 
-## Requirements¶
+## Requirements
 
 You will need to install a number of packages in order to compile Netgen
 correctly. You can do it with just one line from your shell:
@@ -559,7 +559,7 @@ Notice that you will need administrator priviledges in order to do that.
 You may need to also install `libglut-dev` and `g++` (at least on a clean
 Debian 6.0 Squeeze installation).
 
-## Installing Togl from sources¶
+## Installing Togl from sources
 
 There is a further requirement which is not available in the Ubuntu
 repositories. You'll then have to install it by hand. First let's download the
@@ -591,7 +591,7 @@ administrator). If everything went as it should, typing the command `ls
     libTogl1.7.so  pkgIndex.tcl
     
 
-## Installing Netgen from sources¶
+## Installing Netgen from sources
 
 Download the latest Netgen tarball and unpack it under the `~/src` directory.
 
@@ -654,7 +654,7 @@ You should now be able to launch Netgen from the command line:
 
 * * *
 
-# Introduction¶
+# Introduction
 
 Once you have compiled Nmag from sources, you may want to add some extra
 packages to the Python installation which comes with it. Indeed, Nmag does not
@@ -666,7 +666,7 @@ While this is certainly inconvenient, it allows us to distribute one unique
 file (`nmag-0.1.tar.gz`) which is likely to compile with little trouble on
 most Linux distributions.
 
-# Installing SciPy¶
+# Installing SciPy
 
 First, compile Nmag from sources.
 
@@ -718,7 +718,7 @@ or typing exit().
 
 * * *
 
-# How to install Nmag 0.1 beta (6481) on Fedora 14 (64 bit)¶
+# How to install Nmag 0.1 beta (6481) on Fedora 14 (64 bit)
 
 Wagner de Oliveira da Rosa explains how he installed Nmag on Fedora 14. Note
 that newer versions should not require this hack.
@@ -800,14 +800,14 @@ Have a nice simulation!!!
 
 * * *
 
-# Compiling Nmag on Iridis 3¶
+# Compiling Nmag on Iridis 3
 
 On Iridis 3 the compilation of Nmag is complicated by the fact that one has to
 use the Intel provided versions of BLAS/LAPACK. On the other hand, such
 libraries are able to exploit the hardware of the machine and should allow
 Nmag to use the multi-core architecture of the CPUs.
 
-## Using Intel Math Kernel Library (MKL)¶
+## Using Intel Math Kernel Library (MKL)
 
 To compile against the Intel MKL one has to load the appropriate module on
 Iridis 3.
@@ -835,7 +835,7 @@ Try `less `which mkl_ref`` and `less `which mkl_use``.
 In theory you could now compile Nmag, download the tarball, place it somewhere
 on the system
 
-## PETSc¶
+## PETSc
 
 Note that PETSc configuration may fail due to a problem with python and
 libssl.so (which on Iridis3 does reference a symbol, `pqueue_size`, which is
@@ -862,7 +862,7 @@ While for PETSc 3.1-p5 the following works:
      --with-blas-lapack-lib="" --LDFLAGS="-L/local/software/intel/mkl/10.2.1.017/lib/em64t -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lpthread -lm" 
     
 
-## HLib¶
+## HLib
 
 To configure HLib:
 
@@ -880,7 +880,7 @@ With parallel MKL:
     ./configure --prefix=/work/franchin/par/nmag-0.1/nsim/interface/extra --with-blas-ldflags="-L/local/software/intel/mkl/10.2.1.017/lib/em64t -lmkl_intel_lp64 -lmkl_gnu_thread -lmkl_core -liomp5 -lm -lpthread" 
     
 
-## Python¶
+## Python
 
 If compilation of Python fails, do as follows. First, Iridis 3 has its own
 version of Python, in particular what we need is Python 2.6 or above. Get it
@@ -938,7 +938,7 @@ Note that Python >= 2.6 is necessary, since Nmag is using syntax features
 which are not present in Python 2.4. Now you can use Python to compile PETSc
 and Nmag.
 
-## libutils.so¶
+## libutils.so
 
 You may also have to do the following in order for the pycaml module to
 compile correctly
@@ -954,7 +954,7 @@ libutil (sometimes), which is not stored inside `/usr/lib` for some reasons...
 
 * * *
 
-# Probing the magnetization, along a curve, as a function of space and time¶
+# Probing the magnetization, along a curve, as a function of space and time
 
 This is to describe how to probe the magnetization, from the h5 file, along a
 circular arc. The arc may be replaced with any geometric curve.
@@ -1021,9 +1021,9 @@ saved>
 
 * * *
 
-# Compilation of Nmag on Ubuntu 11.04 (and possibly recent systems)¶
+# Compilation of Nmag on Ubuntu 11.04 (and possibly recent systems)
 
-## Details about the issue¶
+## Details about the issue
 
 Starting from Ubuntu 11.04, there have been modifications in the path layout
 conventions (filesystem hierarchy) to enhance support for different
@@ -1040,7 +1040,7 @@ Nmag scripts.
 You may try to follow the instructions below, while we work on providing a
 patch to solve the problem.
 
-## How to solve it¶
+## How to solve it
 
 First, you should locate where your libz.so library is. Type `locate libz.so`,
 you'll get something like:
@@ -1078,9 +1078,9 @@ command).
   * Visualise mesh partitioning
   * Postprocessing data
 
-## Nmag cheat sheet¶
+## Nmag cheat sheet
 
-### Mesh generation¶
+### Mesh generation
 
   * Create mesh with Netgen from command line (Geometry specification to Neutral Mesh)  
 
@@ -1088,7 +1088,7 @@ command).
     netgen -geofile=in.geo -moderate -meshfiletype="Neutral Format" \
            -meshfile=out.neu -batchmode
 
-### Convert from one mesh format to the other¶
+### Convert from one mesh format to the other
 
   * Neutral format (Netgen) to Nmag format:  
 
@@ -1107,7 +1107,7 @@ command).
     
     nmeshpp -m in.nmesh.h5 out.inp
 
-### Inspect and visualise mesh¶
+### Inspect and visualise mesh
 
   * Getting generic info on the mesh  
 
@@ -1128,7 +1128,7 @@ command).
     mayavi2 -d out.vtk -m Surface
     paraview --data=out.vtk # click on apply when Paraview windows is shown
 
-### Running simulations¶
+### Running simulations
 
   * Run simulation file ``mysim.py``  
 
@@ -1145,7 +1145,7 @@ command).
     
     nsim mysim.py --restart
 
-### Running MPI simulations¶
+### Running MPI simulations
 
   * Start a parallel run (on 2 machines): 
     
@@ -1161,7 +1161,7 @@ If you launch `mpd` for the first time take a look at the [instructions in the
 manual](http://nmag.soton.ac.uk/nmag/current/manual/html/manual.html#using-
 mpich2)
 
-### Visualise mesh partitioning¶
+### Visualise mesh partitioning
 
 When you run the simulation in parallel you get:
 
@@ -1183,7 +1183,7 @@ You can produce a VTK file with the partitioning (and visualise it) using:
     nmeshpp simulation_dat.h5 --partitioning=[1065,1052] partitioning.vtk
     mayavi2 -d partitioning.vtk -m Surface
 
-### Postprocessing data¶
+### Postprocessing data
 
   * Inspect field data file simulation_dat.h5:  
 
@@ -1232,18 +1232,18 @@ You can produce a VTK file with the partitioning (and visualise it) using:
 
 * * *
 
-# Nmag Wiki¶
+# Nmag Wiki
 
 About this Wiki, including: how to contribute
 
-## Release candidate¶
+## Release candidate
 
 Please find development snapshots at [http://nmag.soton.ac.uk/nmag/snapshots](
 http://nmag.soton.ac.uk/nmag/snapshots)
 
-## Recipes, useful info¶
+## Recipes, useful info
 
-### Old entries that have been included in the Documentation of Nmag-0.2:¶
+### Old entries that have been included in the Documentation of Nmag-0.2:
 
 User query: Applied field changing in time and space
 
@@ -1259,13 +1259,13 @@ Nmag cheat sheet
 
 Using Gmsh
 
-### User contributed¶
+### User contributed
 
 Compile Nmag with BLAS/LAPACK versions downloaded automatically by PETSc
 
 All user contributions...
 
-## Installation issues¶
+## Installation issues
 
 Reporting a bug to the Nmag developers
 
@@ -1285,17 +1285,17 @@ Installing Netgen from source on Ubuntu 10.4 (or Debian 6.0 Squeeze)
 
 Compiling Nmag on Iridis 3
 
-### User contributed¶
+### User contributed
 
 All user contributions...
 
-## Patches¶
+## Patches
 
 Patch to solve a issue arising when dealing with periodic systems
 
 * * *
 
-# Compiling Nmag with OCaml 3.11.1¶
+# Compiling Nmag with OCaml 3.11.1
 
 The newer version of the OCaml (3.11.1) compiler introduces two problems with
 the compilation of Nmag.
@@ -1336,7 +1336,7 @@ source) with the following:
 
 * * *
 
-# Performance data¶
+# Performance data
 
 The idea for this webpage is to share information about run times and memory
 consumption for various simulations, to help in making assessments as to what
@@ -1359,11 +1359,11 @@ Ideally, the entries should include
   2. the nmag simulation file (maybe for one of the simulations run for this work)
   3. if possible a file to create the mesh if possible (for example a geo file for Netgen)
 
-# Data¶
+# Data
 
 * * *
 
-# Probing the magnetization, along a curve, as a function of space and time¶
+# Probing the magnetization, along a curve, as a function of space and time
 
 This wiki page describes how to probe the magnetization, from the h5 file,
 along a circular arc. The arc may be replaced with any geometric curve.
@@ -1432,7 +1432,7 @@ This has been implemented with Nmag version 0.2.1
 
 * * *
 
-# Recompiling Nmag after a change in the source¶
+# Recompiling Nmag after a change in the source
 
 (This document refers to the all-source distribution of Nmag.)
 
@@ -1450,7 +1450,7 @@ You can do this as follows:
 
 * * *
 
-# Resampling¶
+# Resampling
 
 (Available in Nmag-0.1.0-dev)
 
@@ -1532,7 +1532,7 @@ The script should be used as `nsim probe.py infile.h5 outfile.vtk`
 
 * * *
 
-# Using Salome as a CAD tool for creating complex meshes¶
+# Using Salome as a CAD tool for creating complex meshes
 
 Here is a contribution from Hari Srinivas Gorripati. Hari uses Salome as a CAD
 (Computer-Aided Design) program to create complex 3D geometries. Salome
@@ -1559,9 +1559,9 @@ tried this procedure for ".brep" files. It didn't work for me.
 
 * * *
 
-# Save data in arbitrary directory¶
+# Save data in arbitrary directory
 
-## Do you really need to do so?¶
+## Do you really need to do so?
 
 First, consider whether you really need to save data in a different directory.
 Remember that you can run many simulation with one single script just using a
@@ -1581,7 +1581,7 @@ When you save the data for simulation one you get files like `one_dat.h5` and
 `two_dat.nd5`. There is no interference between the two simulation, which may
 be the main reason why you may be reading this part of the Nsim documentation.
 
-## Here is how you do it¶
+## Here is how you do it
 
 When you run a simulation script which saves data from a simulation, you get
 that the files are saved in the current working directory.
@@ -1625,7 +1625,7 @@ example) you may have to create it first, with something like:
 
 * * *
 
-# How to check the convergence of the simulation¶
+# How to check the convergence of the simulation
 
 How long it takes to run a simulation? This depends very much on what you are
 simulating and under what conditions (applied field, current, etc). Sometimes,
@@ -1668,7 +1668,7 @@ convergence according to what we just said. This number should be close to one
 when the convergence is smooth and close to zero when it is oscillating
 frenetically.
 
-# What to do in case of convergence problems¶
+# What to do in case of convergence problems
 
 If your simulation has really a convergence problem, you can do two things:
 
@@ -1677,9 +1677,9 @@ If your simulation has really a convergence problem, you can do two things:
 
 * * *
 
-# Compiling on Mac OS X Snow Leopard¶
+# Compiling on Mac OS X Snow Leopard
 
-## Updating the OCaml compiler, GSL and OCamlGSL¶
+## Updating the OCaml compiler, GSL and OCamlGSL
 
 Compilation of Nmag on Mac OS X Snow Leopard requires to update the OCaml
 compiler to the latest version.
@@ -1721,7 +1721,7 @@ Do the same for the other two strings "gsl-1.8.tar.gz" and
 "ocamlgsl-0.4.0.tar.gz". Replace them with "gsl-1.14.tar.gz" and
 "ocamlgsl-0.6.0.tar.gz", respectively.
 
-## Patching Nmag to work with OCaml 3.11¶
+## Patching Nmag to work with OCaml 3.11
 
 The new version of the OCaml compiler introduces some incompatibilities in the
 camlp4 preprocessor (which is bad, I think, and is the reason why OCamlGSL
@@ -1745,7 +1745,7 @@ I now assume you downloaded it in your home directory. Then:
 As you see you are basically replacing the file
 nmag-0.1/nsim/snippets/objsize.c with the one you just downloaded before.
 
-## Patching Petsc¶
+## Patching Petsc
 
 There are some more steps to do in order to get Nmag working on your Mac Snow
 Leopard:
@@ -1779,9 +1779,9 @@ After this you should be able to finally compile Nmag:
 
 * * *
 
-# User contributed content¶
+# User contributed content
 
-## Recipes, useful info¶
+## Recipes, useful info
 
 Using Salome as a CAD tool for creating complex meshes
 
@@ -1797,13 +1797,13 @@ Script to calculate multipole expansion of magnetic charge
 
 Scripts to create meshes for granular media
 
-## Installation issues¶
+## Installation issues
 
 How to install Nmag 0.1 beta (6481) on Fedora 14 (64 bit)
 
 * * *
 
-# Example of user provided content¶
+# Example of user provided content
 
 To add your own content go back to the previous page and click the link `edit`
 which you can find on the right at the top of the text editing box.
@@ -1840,7 +1840,7 @@ detailed formatting.
 
 * * *
 
-# Using Gmsh¶
+# Using Gmsh
 
 If you want to create many meshes using Gmsh, you may first generate a mesh
 manually.
@@ -1952,7 +1952,7 @@ sure that the mesh region is labeled starting from region number 1.
 * * *
 
 # How to visualise the difference between two fields defined over the same
-mesh?¶
+mesh?
 
 First save the data into two **ASCII** VTK files. For example,
 
@@ -1991,7 +1991,7 @@ Save this text to a file named `diff.py` and run it as:
 You'll get a third file with name `difference.vtk` containing the difference
 of the two fields.
 
-## A step forward¶
+## A step forward
 
 If you are repeating this operation many times, it may become annoying to open
 again and again the `diff.py` file to change the names of the input files. You
